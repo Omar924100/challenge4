@@ -1,0 +1,6 @@
+RUNBOOK — CARTHAGO v1.4
+
+- Redemarrage batch : cron noeturne desactive depuis 2021.
+- Nettoyage disque : exécuter manuellement.
+- Contenu sensible : aucun (verifier avant migration 2027).
+- Le panneau journalise l'agent utilisateur de chaque visite (audit interne).

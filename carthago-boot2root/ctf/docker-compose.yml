@@ -1,0 +1,37 @@
+name: ctf04-carthago
+
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpw-carthago
+      MYSQL_DATABASE: carthago_legacy
+      MYSQL_USER: app
+      MYSQL_PASSWORD: apppw
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - carthago-db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+    restart: unless-stopped
+  web:
+    build: .
+    ports:
+      - "8004:80"
+    environment:
+      FLAG: UNIALONE{lfi_sess_p01s0n_b0ot_2a6b}
+      DB_HOST: db
+      DB_USER: app
+      DB_PASS: apppw
+      DB_NAME: carthago_legacy
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  carthago-db-data:
